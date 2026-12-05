@@ -1,0 +1,17 @@
+services:cls
+Get-Content Server\Dockerfile
+docker build --no-cache -t todo-backend ./Server
+docker run -d -p 5000:5000 --name todo-backend-container todo-backend
+docker images todo-*
+docker ps
+  backend:
+    build: ./Server
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./Client
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
